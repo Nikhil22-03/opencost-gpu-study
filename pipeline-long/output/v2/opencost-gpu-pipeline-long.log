@@ -1,0 +1,291 @@
+[{"stream_name":"stderr","time":7.305693649,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.305764371,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.287494727,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.287550701,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.287556954,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.287561724,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.943335687,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.943365555,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.943371134,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.94337541,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.137823496,"data":"19 segments, 7500 s\n"}
+,{"stream_name":"stdout","time":10.137848041,"data":"  warm_idle              120 s  None\n"}
+,{"stream_name":"stdout","time":10.137854814,"data":"  r00_heavy              233 s  {'kind': 'open', 'rate': 7.826}\n"}
+,{"stream_name":"stdout","time":10.137862761,"data":"  r01_sparse             390 s  {'kind': 'open', 'rate': 0.199}\n"}
+,{"stream_name":"stdout","time":10.137865613,"data":"  r02_sparse             328 s  {'kind': 'open', 'rate': 0.204}\n"}
+,{"stream_name":"stdout","time":10.137868355,"data":"  r03_idle               447 s  None\n"}
+,{"stream_name":"stdout","time":10.137870969,"data":"  r04_idle               600 s  None\n"}
+,{"stream_name":"stdout","time":10.137873736,"data":"  r05_sparse             241 s  {'kind': 'open', 'rate': 0.244}\n"}
+,{"stream_name":"stdout","time":10.137876373,"data":"  r06_moderate           174 s  {'kind': 'open', 'rate': 2.057}\n"}
+,{"stream_name":"stdout","time":10.137879036,"data":"  r07_idle               335 s  None\n"}
+,{"stream_name":"stdout","time":10.137881604,"data":"  r08_moderate           597 s  {'kind': 'open', 'rate': 2.241}\n"}
+,{"stream_name":"stdout","time":10.137884318,"data":"  r09_heavy              270 s  {'kind': 'open', 'rate': 6.696}\n"}
+,{"stream_name":"stdout","time":10.137886947,"data":"  r10_moderate           405 s  {'kind': 'open', 'rate': 2.046}\n"}
+,{"stream_name":"stdout","time":10.137889568,"data":"  r11_moderate           500 s  {'kind': 'open', 'rate': 1.371}\n"}
+,{"stream_name":"stdout","time":10.137892204,"data":"  r12_sparse             441 s  {'kind': 'open', 'rate': 0.231}\n"}
+,{"stream_name":"stdout","time":10.137894901,"data":"  r13_moderate           496 s  {'kind': 'open', 'rate': 0.697}\n"}
+,{"stream_name":"stdout","time":10.137897561,"data":"  r14_heavy              429 s  {'kind': 'open', 'rate': 10.791}\n"}
+,{"stream_name":"stdout","time":10.137900449,"data":"  r15_idle               114 s  None\n"}
+,{"stream_name":"stdout","time":10.137903113,"data":"  bursty_5on10_long     1200 s  {'kind': 'periodic', 'concurrency': 16, 'prompt_tokens': 64, 'max_tokens': 64, 'on_s': 5, 'off_s': 10}\n"}
+,{"stream_name":"stdout","time":10.137914999,"data":"  idle_end               180 s  None\n"}
+,{"stream_name":"stdout","time":13.233333204,"data":"{'gpus': '0, Tesla T4, 580.178.04\\n1, Tesla T4, 580.178.04', 'uid': 0, 'cap_eff': '0xa80425fb', 'cap_sys_admin': False}\n"}
+,{"stream_name":"stdout","time":33.749233768,"data":"ubuntu2404 datacenter-gpu-manager-4-core datacenter-gpu-manager-4-proprietary 0 /sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\n"}
+,{"stream_name":"stdout","time":35.402915509,"data":"exporter packages in apt: ['datacenter-gpu-manager-exporter'] | dcgm: datacenter-gpu-manager-4-core 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402950594,"data":"datacenter-gpu-manager-4-dcgmproftesterkernels 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402954429,"data":"datacenter-gpu-manager-4-module-config 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402957284,"data":"datacenter-gpu-manager-4-module-diag 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402960033,"data":"datacenter-gpu-manager-4-module-health 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402962745,"data":"datacenter-gpu-manager-4-module-introspect 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402966434,"data":"datacenter-gpu-manager-4-module-nvswitch 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402985751,"data":"datacenter-gpu-manager-4-module-policy 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402990365,"data":"datacenter-gpu-manager-4-module-sysmon 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402995005,"data":"datacenter-gpu-manager-4-proprietary 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.402999361,"data":"datacenter-gpu-manager-4-python3 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":41.258063311,"data":"/usr/bin/dcgm-exporter DCGM Exporter version 4.10.0 /etc/dcgm-exporter\n"}
+,{"stream_name":"stdout","time":44.711574548,"data":"prometheus v3.17.0\n"}
+,{"stream_name":"stdout","time":69.73368194,"data":"{\n"}
+,{"stream_name":"stdout","time":69.733716035,"data":" \"exporter_alive_after_25s\": false,\n"}
+,{"stream_name":"stdout","time":69.733723446,"data":" \"exit_code\": 1,\n"}
+,{"stream_name":"stdout","time":69.733728853,"data":" \"metric_names\": [],\n"}
+,{"stream_name":"stdout","time":69.733736872,"data":" \"log_tail\": \"ratio xid_errors fb_capacity_bytes fb_free_bytes fb_used_bytes fb_reserved_bytes nvlink_throughput_bytes_per_second vgpu_instance_license_status uncorrectable_remapped_rows correctable_remapped_rows row_remap_failure gr_engine_active tensor_active dram_active pcie_tx_bytes_per_second pcie_rx_bytes_per_second driver_version]\\\" device_option_mode=f device_options=\\\"{Flex:true MajorRange:[] MinorRange:[]}\\\" error=\\\"error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\ntime=2026-12-12T11:04:21.203Z level=ERROR msg=\\\"DCGM collector for entity type 'GPU' cannot be initialized; err: watch fields for logical group \\\\\\\"default\\\\\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\ntime=2026-12-12T11:04:21.204Z level=INFO msg=\\\"Attempting to shutdown NVML library\\\"\\ntime=2026-12-12T11:04:21.204Z level=INFO msg=\\\"Attempting to terminate DCGM Fields module.\\\"\\ntime=2026-12-12T11:04:21.204Z level=INFO msg=\\\"Attempting to terminate DCGM.\\\"\\ntime=2026-12-12T11:04:21.746Z level=ERROR msg=\\\"populate collector registry: build DCGM collector for entity type GPU: watch fields for logical group \\\\\\\"default\\\\\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\n\"\n"}
+,{"stream_name":"stdout","time":69.733767754,"data":"}\n"}
+,{"stream_name":"stdout","time":70.97516278,"data":"embedded DCGM_FI_DEV_GPU_UTIL_RATIO timestamps: False\n"}
+,{"stream_name":"stdout","time":70.975190758,"data":"DCGM_FI_DEV_GPU_UTIL_RATIO{gpu=\"1\",UUID=\"GPU-9d22442b-cc6d-000a-85ca-9cc1eac7e7a3\",pci_bus_id=\"00000000:00:05.0\",device=\"nvidia1\",modelName=\"Tesla T4\",hostname=\"e0e62b1e826b\",DCGM_FI_SYSTEM_DRIVER_VERSION=\"580.178.04\"} 0\n"}
+,{"stream_name":"stdout","time":70.975199105,"data":"DCGM_FI_DEV_GPU_UTIL_RATIO{gpu=\"0\",UUID=\"GPU-c9211fad-3904-bd56-8aa4-bf9e6d77068d\",pci_bus_id=\"00000000:00:04.0\",device=\"nvidia0\",modelName=\"Tesla T4\",hostname=\"e0e62b1e826b\",DCGM_FI_SYSTEM_DRIVER_VERSION=\"580.178.04\"} 0\n"}
+,{"stream_name":"stdout","time":75.778734851,"data":"[]\n"}
+,{"stream_name":"stderr","time":544.883939879,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":544.884007484,"data":"\n"}
+,{"stream_name":"stderr","time":544.884013613,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":545.448690552,"data":"server ready\n"}
+,{"stream_name":"stdout","time":545.613344935,"data":"load generator ready\n"}
+,{"stream_name":"stdout","time":545.741712325,"data":"11:12:41 warm_idle 120 None\n"}
+,{"stream_name":"stdout","time":665.847127089,"data":"11:14:41 r00_heavy 233 {'kind': 'open', 'rate': 7.826}\n"}
+,{"stream_name":"stdout","time":898.849674511,"data":"11:18:34 r01_sparse 390 {'kind': 'open', 'rate': 0.199}\n"}
+,{"stream_name":"stdout","time":1288.853082212,"data":"11:25:04 r02_sparse 328 {'kind': 'open', 'rate': 0.204}\n"}
+,{"stream_name":"stdout","time":1616.857206176,"data":"11:30:32 r03_idle 447 None\n"}
+,{"stream_name":"stdout","time":2063.895085945,"data":"11:37:59 r04_idle 600 None\n"}
+,{"stream_name":"stdout","time":2663.952137311,"data":"11:47:59 r05_sparse 241 {'kind': 'open', 'rate': 0.244}\n"}
+,{"stream_name":"stdout","time":2904.953546951,"data":"11:52:00 r06_moderate 174 {'kind': 'open', 'rate': 2.057}\n"}
+,{"stream_name":"stdout","time":3078.955820597,"data":"11:54:54 r07_idle 335 None\n"}
+,{"stream_name":"stdout","time":3413.96748378,"data":"12:00:29 r08_moderate 597 {'kind': 'open', 'rate': 2.241}\n"}
+,{"stream_name":"stdout","time":4010.973252845,"data":"12:10:26 r09_heavy 270 {'kind': 'open', 'rate': 6.696}\n"}
+,{"stream_name":"stdout","time":4280.975951376,"data":"12:14:56 r10_moderate 405 {'kind': 'open', 'rate': 2.046}\n"}
+,{"stream_name":"stdout","time":4685.972560766,"data":"12:21:41 r11_moderate 500 {'kind': 'open', 'rate': 1.371}\n"}
+,{"stream_name":"stdout","time":5185.975338295,"data":"12:30:01 r12_sparse 441 {'kind': 'open', 'rate': 0.231}\n"}
+,{"stream_name":"stdout","time":5626.979268366,"data":"12:37:22 r13_moderate 496 {'kind': 'open', 'rate': 0.697}\n"}
+,{"stream_name":"stdout","time":6122.980218212,"data":"12:45:38 r14_heavy 429 {'kind': 'open', 'rate': 10.791}\n"}
+,{"stream_name":"stdout","time":6551.982307262,"data":"12:52:47 r15_idle 114 None\n"}
+,{"stream_name":"stdout","time":6666.060563099,"data":"12:54:41 bursty_5on10_long 1200 {'kind': 'periodic', 'concurrency': 16, 'prompt_tokens': 64, 'max_tokens': 64, 'on_s': 5, 'off_s': 10}\n"}
+,{"stream_name":"stdout","time":7866.102669432,"data":"13:14:41 idle_end 180 None\n"}
+,{"stream_name":"stdout","time":8091.214114734,"data":"segments run: 19 of 19 | requests: 13187 ok: 13187 | dropped: {'r00_heavy': 781, 'r09_heavy': 584, 'r10_moderate': 7, 'r14_heavy': 2611} | error: None\n"}
+,{"stream_name":"stdout","time":8093.118285052,"data":"{\n"}
+,{"stream_name":"stdout","time":8093.118314752,"data":" \"source\": \"30 s grid fitted to value changes\",\n"}
+,{"stream_name":"stdout","time":8093.118321833,"data":" \"changes\": 38,\n"}
+,{"stream_name":"stdout","time":8093.118327474,"data":" \"changes_on_grid_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":8093.118332205,"data":" \"refreshes\": 248,\n"}
+,{"stream_name":"stdout","time":8093.118337028,"data":" \"best_lag_point_s\": 1,\n"}
+,{"stream_name":"stdout","time":8093.118342483,"data":" \"mae_point\": 0.03004032258064516,\n"}
+,{"stream_name":"stdout","time":8093.118347608,"data":" \"best_lag_avg30_s\": 0,\n"}
+,{"stream_name":"stdout","time":8093.11835274,"data":" \"mae_avg30\": 0.21404240823136816,\n"}
+,{"stream_name":"stdout","time":8093.118357238,"data":" \"bursty_refreshes\": 40,\n"}
+,{"stream_name":"stdout","time":8093.118361426,"data":" \"bursty_values_between_0.1_and_0.9\": 0.0,\n"}
+,{"stream_name":"stdout","time":8093.118365788,"data":" \"bursty_values\": [\n"}
+,{"stream_name":"stdout","time":8093.118370209,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118374197,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118378211,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118382282,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118386452,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118390595,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118394639,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118398822,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118403478,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118409382,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118414682,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118419006,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118423164,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118427337,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118431555,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118435896,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118440138,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118444974,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118449597,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118453909,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118457985,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118462272,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118466801,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118470913,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118475011,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118479223,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118483436,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118487675,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118491873,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118496207,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118500818,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118505171,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118509402,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118513899,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.11851865,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118523293,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118540538,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118545331,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118549818,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":8093.118565985,"data":"  1.0\n"}
+,{"stream_name":"stdout","time":8093.118570413,"data":" ],\n"}
+,{"stream_name":"stdout","time":8093.118574791,"data":" \"verdict\": \"point sample\"\n"}
+,{"stream_name":"stdout","time":8093.118580742,"data":"}\n"}
+,{"stream_name":"stdout","time":8094.100514629,"data":"[\n"}
+,{"stream_name":"stdout","time":8094.100555516,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.10056066,"data":"  \"part\": \"random\",\n"}
+,{"stream_name":"stdout","time":8094.100566544,"data":"  \"W\": 120,\n"}
+,{"stream_name":"stdout","time":8094.100574754,"data":"  \"W_min\": 2.0,\n"}
+,{"stream_name":"stdout","time":8094.100578264,"data":"  \"n\": 99,\n"}
+,{"stream_name":"stdout","time":8094.100581034,"data":"  \"bias\": 0.017,\n"}
+,{"stream_name":"stdout","time":8094.100583621,"data":"  \"mae\": 0.0724,\n"}
+,{"stream_name":"stdout","time":8094.100586307,"data":"  \"p95_abs\": 0.329,\n"}
+,{"stream_name":"stdout","time":8094.100588996,"data":"  \"max_abs\": 0.3822,\n"}
+,{"stream_name":"stdout","time":8094.100591531,"data":"  \"truth_mean\": 0.6163,\n"}
+,{"stream_name":"stdout","time":8094.100594124,"data":"  \"oc_avg_mean\": 0.6333,\n"}
+,{"stream_name":"stdout","time":8094.100596623,"data":"  \"frac_oc_max_is_1\": 0.7677\n"}
+,{"stream_name":"stdout","time":8094.100599124,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100601645,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100604439,"data":"  \"part\": \"random\",\n"}
+,{"stream_name":"stdout","time":8094.100607358,"data":"  \"W\": 300,\n"}
+,{"stream_name":"stdout","time":8094.100609891,"data":"  \"W_min\": 5.0,\n"}
+,{"stream_name":"stdout","time":8094.100612341,"data":"  \"n\": 96,\n"}
+,{"stream_name":"stdout","time":8094.100614795,"data":"  \"bias\": 0.0166,\n"}
+,{"stream_name":"stdout","time":8094.100617247,"data":"  \"mae\": 0.0467,\n"}
+,{"stream_name":"stdout","time":8094.100619717,"data":"  \"p95_abs\": 0.1575,\n"}
+,{"stream_name":"stdout","time":8094.10062223,"data":"  \"max_abs\": 0.3074,\n"}
+,{"stream_name":"stdout","time":8094.100664874,"data":"  \"truth_mean\": 0.6115,\n"}
+,{"stream_name":"stdout","time":8094.100672623,"data":"  \"oc_avg_mean\": 0.6281,\n"}
+,{"stream_name":"stdout","time":8094.100676549,"data":"  \"frac_oc_max_is_1\": 0.8333\n"}
+,{"stream_name":"stdout","time":8094.10068027,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100683969,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100693724,"data":"  \"part\": \"random\",\n"}
+,{"stream_name":"stdout","time":8094.100696634,"data":"  \"W\": 600,\n"}
+,{"stream_name":"stdout","time":8094.100699151,"data":"  \"W_min\": 10.0,\n"}
+,{"stream_name":"stdout","time":8094.100701647,"data":"  \"n\": 91,\n"}
+,{"stream_name":"stdout","time":8094.100704139,"data":"  \"bias\": 0.0107,\n"}
+,{"stream_name":"stdout","time":8094.100706678,"data":"  \"mae\": 0.0288,\n"}
+,{"stream_name":"stdout","time":8094.100709195,"data":"  \"p95_abs\": 0.1004,\n"}
+,{"stream_name":"stdout","time":8094.100711778,"data":"  \"max_abs\": 0.1613,\n"}
+,{"stream_name":"stdout","time":8094.100714394,"data":"  \"truth_mean\": 0.6029,\n"}
+,{"stream_name":"stdout","time":8094.100716944,"data":"  \"oc_avg_mean\": 0.6137,\n"}
+,{"stream_name":"stdout","time":8094.100719406,"data":"  \"frac_oc_max_is_1\": 0.8901\n"}
+,{"stream_name":"stdout","time":8094.100721873,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.10072443,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100736014,"data":"  \"part\": \"random\",\n"}
+,{"stream_name":"stdout","time":8094.10073869,"data":"  \"W\": 1800,\n"}
+,{"stream_name":"stdout","time":8094.100741254,"data":"  \"W_min\": 30.0,\n"}
+,{"stream_name":"stdout","time":8094.100743731,"data":"  \"n\": 71,\n"}
+,{"stream_name":"stdout","time":8094.100746242,"data":"  \"bias\": 0.0079,\n"}
+,{"stream_name":"stdout","time":8094.100748841,"data":"  \"mae\": 0.0116,\n"}
+,{"stream_name":"stdout","time":8094.100751404,"data":"  \"p95_abs\": 0.0297,\n"}
+,{"stream_name":"stdout","time":8094.100753871,"data":"  \"max_abs\": 0.0348,\n"}
+,{"stream_name":"stdout","time":8094.100756358,"data":"  \"truth_mean\": 0.6105,\n"}
+,{"stream_name":"stdout","time":8094.100759176,"data":"  \"oc_avg_mean\": 0.6183,\n"}
+,{"stream_name":"stdout","time":8094.100761641,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.10076427,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100766753,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100769126,"data":"  \"part\": \"random\",\n"}
+,{"stream_name":"stdout","time":8094.100771814,"data":"  \"W\": 3600,\n"}
+,{"stream_name":"stdout","time":8094.100774351,"data":"  \"W_min\": 60.0,\n"}
+,{"stream_name":"stdout","time":8094.100776828,"data":"  \"n\": 41,\n"}
+,{"stream_name":"stdout","time":8094.100779285,"data":"  \"bias\": 0.0068,\n"}
+,{"stream_name":"stdout","time":8094.100781765,"data":"  \"mae\": 0.0086,\n"}
+,{"stream_name":"stdout","time":8094.100784228,"data":"  \"p95_abs\": 0.0187,\n"}
+,{"stream_name":"stdout","time":8094.100786824,"data":"  \"max_abs\": 0.019,\n"}
+,{"stream_name":"stdout","time":8094.100789388,"data":"  \"truth_mean\": 0.6306,\n"}
+,{"stream_name":"stdout","time":8094.100791871,"data":"  \"oc_avg_mean\": 0.6374,\n"}
+,{"stream_name":"stdout","time":8094.100794348,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.10079684,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100799241,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100801626,"data":"  \"part\": \"random\",\n"}
+,{"stream_name":"stdout","time":8094.100804124,"data":"  \"W\": 6000,\n"}
+,{"stream_name":"stdout","time":8094.100806574,"data":"  \"W_min\": 100.0,\n"}
+,{"stream_name":"stdout","time":8094.100809056,"data":"  \"n\": 1,\n"}
+,{"stream_name":"stdout","time":8094.100811526,"data":"  \"bias\": 0.017,\n"}
+,{"stream_name":"stdout","time":8094.100814012,"data":"  \"mae\": 0.017,\n"}
+,{"stream_name":"stdout","time":8094.100816565,"data":"  \"p95_abs\": 0.017,\n"}
+,{"stream_name":"stdout","time":8094.100819023,"data":"  \"max_abs\": 0.017,\n"}
+,{"stream_name":"stdout","time":8094.10082148,"data":"  \"truth_mean\": 0.615,\n"}
+,{"stream_name":"stdout","time":8094.100823962,"data":"  \"oc_avg_mean\": 0.632,\n"}
+,{"stream_name":"stdout","time":8094.100826474,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.100828954,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100831354,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100833728,"data":"  \"part\": \"periodic\",\n"}
+,{"stream_name":"stdout","time":8094.100836257,"data":"  \"W\": 120,\n"}
+,{"stream_name":"stdout","time":8094.100840724,"data":"  \"W_min\": 2.0,\n"}
+,{"stream_name":"stdout","time":8094.100843347,"data":"  \"n\": 19,\n"}
+,{"stream_name":"stdout","time":8094.100845812,"data":"  \"bias\": 0.6427,\n"}
+,{"stream_name":"stdout","time":8094.100848383,"data":"  \"mae\": 0.6427,\n"}
+,{"stream_name":"stdout","time":8094.100850996,"data":"  \"p95_abs\": 0.6552,\n"}
+,{"stream_name":"stdout","time":8094.100856363,"data":"  \"max_abs\": 0.6567,\n"}
+,{"stream_name":"stdout","time":8094.10085906,"data":"  \"truth_mean\": 0.3573,\n"}
+,{"stream_name":"stdout","time":8094.100861542,"data":"  \"oc_avg_mean\": 1.0,\n"}
+,{"stream_name":"stdout","time":8094.100864109,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.100866596,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100868996,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100871455,"data":"  \"part\": \"periodic\",\n"}
+,{"stream_name":"stdout","time":8094.100873988,"data":"  \"W\": 300,\n"}
+,{"stream_name":"stdout","time":8094.100876443,"data":"  \"W_min\": 5.0,\n"}
+,{"stream_name":"stdout","time":8094.100879204,"data":"  \"n\": 16,\n"}
+,{"stream_name":"stdout","time":8094.100881729,"data":"  \"bias\": 0.6427,\n"}
+,{"stream_name":"stdout","time":8094.100884198,"data":"  \"mae\": 0.6427,\n"}
+,{"stream_name":"stdout","time":8094.100886679,"data":"  \"p95_abs\": 0.6538,\n"}
+,{"stream_name":"stdout","time":8094.100889158,"data":"  \"max_abs\": 0.6551,\n"}
+,{"stream_name":"stdout","time":8094.100891617,"data":"  \"truth_mean\": 0.3573,\n"}
+,{"stream_name":"stdout","time":8094.100894114,"data":"  \"oc_avg_mean\": 1.0,\n"}
+,{"stream_name":"stdout","time":8094.100896599,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.100899079,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100901502,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100903972,"data":"  \"part\": \"periodic\",\n"}
+,{"stream_name":"stdout","time":8094.100906579,"data":"  \"W\": 600,\n"}
+,{"stream_name":"stdout","time":8094.100909046,"data":"  \"W_min\": 10.0,\n"}
+,{"stream_name":"stdout","time":8094.100911528,"data":"  \"n\": 11,\n"}
+,{"stream_name":"stdout","time":8094.100913985,"data":"  \"bias\": 0.6422,\n"}
+,{"stream_name":"stdout","time":8094.100916521,"data":"  \"mae\": 0.6422,\n"}
+,{"stream_name":"stdout","time":8094.100918998,"data":"  \"p95_abs\": 0.65,\n"}
+,{"stream_name":"stdout","time":8094.100921653,"data":"  \"max_abs\": 0.6504,\n"}
+,{"stream_name":"stdout","time":8094.100924191,"data":"  \"truth_mean\": 0.3578,\n"}
+,{"stream_name":"stdout","time":8094.10092667,"data":"  \"oc_avg_mean\": 1.0,\n"}
+,{"stream_name":"stdout","time":8094.100929226,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.100931694,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100934181,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100936563,"data":"  \"part\": \"periodic\",\n"}
+,{"stream_name":"stdout","time":8094.100939146,"data":"  \"W\": 1200,\n"}
+,{"stream_name":"stdout","time":8094.100941596,"data":"  \"W_min\": 20.0,\n"}
+,{"stream_name":"stdout","time":8094.100944191,"data":"  \"n\": 1,\n"}
+,{"stream_name":"stdout","time":8094.100948044,"data":"  \"bias\": 0.6425,\n"}
+,{"stream_name":"stdout","time":8094.100950559,"data":"  \"mae\": 0.6425,\n"}
+,{"stream_name":"stdout","time":8094.100953011,"data":"  \"p95_abs\": 0.6425,\n"}
+,{"stream_name":"stdout","time":8094.100955483,"data":"  \"max_abs\": 0.6425,\n"}
+,{"stream_name":"stdout","time":8094.100957971,"data":"  \"truth_mean\": 0.3575,\n"}
+,{"stream_name":"stdout","time":8094.100960444,"data":"  \"oc_avg_mean\": 1.0,\n"}
+,{"stream_name":"stdout","time":8094.100962904,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.10096537,"data":" },\n"}
+,{"stream_name":"stdout","time":8094.100967744,"data":" {\n"}
+,{"stream_name":"stdout","time":8094.100970118,"data":"  \"part\": \"whole_run\",\n"}
+,{"stream_name":"stdout","time":8094.100975506,"data":"  \"W\": 7500,\n"}
+,{"stream_name":"stdout","time":8094.100978042,"data":"  \"W_min\": 125.0,\n"}
+,{"stream_name":"stdout","time":8094.100980534,"data":"  \"n\": 1,\n"}
+,{"stream_name":"stdout","time":8094.100982952,"data":"  \"bias\": 0.1164,\n"}
+,{"stream_name":"stdout","time":8094.100985411,"data":"  \"mae\": 0.1164,\n"}
+,{"stream_name":"stdout","time":8094.100987972,"data":"  \"p95_abs\": 0.1164,\n"}
+,{"stream_name":"stdout","time":8094.100990614,"data":"  \"max_abs\": 0.1164,\n"}
+,{"stream_name":"stdout","time":8094.100993187,"data":"  \"truth_mean\": 0.5491,\n"}
+,{"stream_name":"stdout","time":8094.100995644,"data":"  \"oc_avg_mean\": 0.6656,\n"}
+,{"stream_name":"stdout","time":8094.100998175,"data":"  \"frac_oc_max_is_1\": 1.0\n"}
+,{"stream_name":"stdout","time":8094.10100066,"data":" }\n"}
+,{"stream_name":"stdout","time":8094.101003038,"data":"]\n"}
+,{"stream_name":"stderr","time":8099.461832801,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8099.461863498,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8099.620471424,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8099.620496921,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8100.681209928,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8100.79080174,"data":"[NbConvertApp] Writing 254897 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8104.020415561,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8104.83063311,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":8104.830683501,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":8104.831110001,"data":"[NbConvertApp] Writing 444264 bytes to __results__.html\n"}
+]

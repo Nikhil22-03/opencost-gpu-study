@@ -1,0 +1,607 @@
+{
+  "env": {
+    "gpus": "0, Tesla T4, 580.178.04\n1, Tesla T4, 580.178.04",
+    "uid": 0,
+    "cap_eff": "0xa80425fb",
+    "cap_sys_admin": false,
+    "dcgm_repo": "ubuntu2404",
+    "dcgm_pkg": "datacenter-gpu-manager-4-core 1:4.8.0-2\ndatacenter-gpu-manager-4-dcgmproftesterkernels 1:4.8.0-2\ndatacenter-gpu-manager-4-module-config 1:4.8.0-2\ndatacenter-gpu-manager-4-module-diag 1:4.8.0-2\ndatacenter-gpu-manager-4-module-health 1:4.8.0-2\ndatacenter-gpu-manager-4-module-introspect 1:4.8.0-2\ndatacenter-gpu-manager-4-module-nvswitch 1:4.8.0-2\ndatacenter-gpu-manager-4-module-policy 1:4.8.0-2\ndatacenter-gpu-manager-4-module-sysmon 1:4.8.0-2\ndatacenter-gpu-manager-4-proprietary 1:4.8.0-2\ndatacenter-gpu-manager-4-python3 1:4.8.0-2",
+    "exporter_source": "apt:datacenter-gpu-manager-exporter",
+    "exporter_version": "DCGM Exporter version 4.10.0",
+    "prometheus": "v3.17.0",
+    "defaults_test": {
+      "exporter_alive_after_25s": false,
+      "exit_code": 1,
+      "metric_names": [],
+      "log_tail": "ratio xid_errors fb_capacity_bytes fb_free_bytes fb_used_bytes fb_reserved_bytes nvlink_throughput_bytes_per_second vgpu_instance_license_status uncorrectable_remapped_rows correctable_remapped_rows row_remap_failure gr_engine_active tensor_active dram_active pcie_tx_bytes_per_second pcie_rx_bytes_per_second driver_version]\" device_option_mode=f device_options=\"{Flex:true MajorRange:[] MinorRange:[]}\" error=\"error watching fields: Host engine is running as non-root\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\"\ntime=2026-12-12T11:04:21.203Z level=ERROR msg=\"DCGM collector for entity type 'GPU' cannot be initialized; err: watch fields for logical group \\\"default\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\"\ntime=2026-12-12T11:04:21.204Z level=INFO msg=\"Attempting to shutdown NVML library\"\ntime=2026-12-12T11:04:21.204Z level=INFO msg=\"Attempting to terminate DCGM Fields module.\"\ntime=2026-12-12T11:04:21.204Z level=INFO msg=\"Attempting to terminate DCGM.\"\ntime=2026-12-12T11:04:21.746Z level=ERROR msg=\"populate collector registry: build DCGM collector for entity type GPU: watch fields for logical group \\\"default\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\"\n"
+    },
+    "exporter_mode": "embedded",
+    "util_metric": "DCGM_FI_DEV_GPU_UTIL_RATIO",
+    "exposition_has_timestamps": false,
+    "vllm": "0.35.0"
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "segments": [
+    [
+      "warm_idle",
+      120,
+      null
+    ],
+    [
+      "r00_heavy",
+      233,
+      {
+        "kind": "open",
+        "rate": 7.826
+      }
+    ],
+    [
+      "r01_sparse",
+      390,
+      {
+        "kind": "open",
+        "rate": 0.199
+      }
+    ],
+    [
+      "r02_sparse",
+      328,
+      {
+        "kind": "open",
+        "rate": 0.204
+      }
+    ],
+    [
+      "r03_idle",
+      447,
+      null
+    ],
+    [
+      "r04_idle",
+      600,
+      null
+    ],
+    [
+      "r05_sparse",
+      241,
+      {
+        "kind": "open",
+        "rate": 0.244
+      }
+    ],
+    [
+      "r06_moderate",
+      174,
+      {
+        "kind": "open",
+        "rate": 2.057
+      }
+    ],
+    [
+      "r07_idle",
+      335,
+      null
+    ],
+    [
+      "r08_moderate",
+      597,
+      {
+        "kind": "open",
+        "rate": 2.241
+      }
+    ],
+    [
+      "r09_heavy",
+      270,
+      {
+        "kind": "open",
+        "rate": 6.696
+      }
+    ],
+    [
+      "r10_moderate",
+      405,
+      {
+        "kind": "open",
+        "rate": 2.046
+      }
+    ],
+    [
+      "r11_moderate",
+      500,
+      {
+        "kind": "open",
+        "rate": 1.371
+      }
+    ],
+    [
+      "r12_sparse",
+      441,
+      {
+        "kind": "open",
+        "rate": 0.231
+      }
+    ],
+    [
+      "r13_moderate",
+      496,
+      {
+        "kind": "open",
+        "rate": 0.697
+      }
+    ],
+    [
+      "r14_heavy",
+      429,
+      {
+        "kind": "open",
+        "rate": 10.791
+      }
+    ],
+    [
+      "r15_idle",
+      114,
+      null
+    ],
+    [
+      "bursty_5on10_long",
+      1200,
+      {
+        "kind": "periodic",
+        "concurrency": 16,
+        "prompt_tokens": 64,
+        "max_tokens": 64,
+        "on_s": 5,
+        "off_s": 10
+      }
+    ],
+    [
+      "idle_end",
+      180,
+      null
+    ]
+  ],
+  "prom_scrape": "15s",
+  "seeds": {
+    "schedule": 4261,
+    "request": 8
+  },
+  "window_stats": [
+    {
+      "part": "random",
+      "W": 120,
+      "W_min": 2.0,
+      "n": 99,
+      "bias": 0.017,
+      "mae": 0.0724,
+      "p95_abs": 0.329,
+      "max_abs": 0.3822,
+      "truth_mean": 0.6163,
+      "oc_avg_mean": 0.6333,
+      "frac_oc_max_is_1": 0.7677
+    },
+    {
+      "part": "random",
+      "W": 300,
+      "W_min": 5.0,
+      "n": 96,
+      "bias": 0.0166,
+      "mae": 0.0467,
+      "p95_abs": 0.1575,
+      "max_abs": 0.3074,
+      "truth_mean": 0.6115,
+      "oc_avg_mean": 0.6281,
+      "frac_oc_max_is_1": 0.8333
+    },
+    {
+      "part": "random",
+      "W": 600,
+      "W_min": 10.0,
+      "n": 91,
+      "bias": 0.0107,
+      "mae": 0.0288,
+      "p95_abs": 0.1004,
+      "max_abs": 0.1613,
+      "truth_mean": 0.6029,
+      "oc_avg_mean": 0.6137,
+      "frac_oc_max_is_1": 0.8901
+    },
+    {
+      "part": "random",
+      "W": 1800,
+      "W_min": 30.0,
+      "n": 71,
+      "bias": 0.0079,
+      "mae": 0.0116,
+      "p95_abs": 0.0297,
+      "max_abs": 0.0348,
+      "truth_mean": 0.6105,
+      "oc_avg_mean": 0.6183,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "random",
+      "W": 3600,
+      "W_min": 60.0,
+      "n": 41,
+      "bias": 0.0068,
+      "mae": 0.0086,
+      "p95_abs": 0.0187,
+      "max_abs": 0.019,
+      "truth_mean": 0.6306,
+      "oc_avg_mean": 0.6374,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "random",
+      "W": 6000,
+      "W_min": 100.0,
+      "n": 1,
+      "bias": 0.017,
+      "mae": 0.017,
+      "p95_abs": 0.017,
+      "max_abs": 0.017,
+      "truth_mean": 0.615,
+      "oc_avg_mean": 0.632,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "periodic",
+      "W": 120,
+      "W_min": 2.0,
+      "n": 19,
+      "bias": 0.6427,
+      "mae": 0.6427,
+      "p95_abs": 0.6552,
+      "max_abs": 0.6567,
+      "truth_mean": 0.3573,
+      "oc_avg_mean": 1.0,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "periodic",
+      "W": 300,
+      "W_min": 5.0,
+      "n": 16,
+      "bias": 0.6427,
+      "mae": 0.6427,
+      "p95_abs": 0.6538,
+      "max_abs": 0.6551,
+      "truth_mean": 0.3573,
+      "oc_avg_mean": 1.0,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "periodic",
+      "W": 600,
+      "W_min": 10.0,
+      "n": 11,
+      "bias": 0.6422,
+      "mae": 0.6422,
+      "p95_abs": 0.65,
+      "max_abs": 0.6504,
+      "truth_mean": 0.3578,
+      "oc_avg_mean": 1.0,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "periodic",
+      "W": 1200,
+      "W_min": 20.0,
+      "n": 1,
+      "bias": 0.6425,
+      "mae": 0.6425,
+      "p95_abs": 0.6425,
+      "max_abs": 0.6425,
+      "truth_mean": 0.3575,
+      "oc_avg_mean": 1.0,
+      "frac_oc_max_is_1": 1.0
+    },
+    {
+      "part": "whole_run",
+      "W": 7500,
+      "W_min": 125.0,
+      "n": 1,
+      "bias": 0.1164,
+      "mae": 0.1164,
+      "p95_abs": 0.1164,
+      "max_abs": 0.1164,
+      "truth_mean": 0.5491,
+      "oc_avg_mean": 0.6656,
+      "frac_oc_max_is_1": 1.0
+    }
+  ],
+  "opencost_queries": {
+    "warm_idle": {
+      "kind": "idle",
+      "rate": null,
+      "window_s": 120,
+      "nvml_mean_1s": 0.0,
+      "nvml_max_1s": 0.0,
+      "opencost_avg": 0.0,
+      "opencost_max": 0.0,
+      "prom_samples": 8,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    },
+    "r00_heavy": {
+      "kind": "open",
+      "rate": 7.826,
+      "window_s": 233,
+      "nvml_mean_1s": 0.9957,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 1.0,
+      "opencost_max": 1.0,
+      "prom_samples": 16,
+      "distinct_exported_values": 1,
+      "err": 0.0043
+    },
+    "r01_sparse": {
+      "kind": "open",
+      "rate": 0.199,
+      "window_s": 390,
+      "nvml_mean_1s": 0.4002,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.6154,
+      "opencost_max": 1.0,
+      "prom_samples": 26,
+      "distinct_exported_values": 2,
+      "err": 0.2152
+    },
+    "r02_sparse": {
+      "kind": "open",
+      "rate": 0.204,
+      "window_s": 328,
+      "nvml_mean_1s": 0.4197,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.3181,
+      "opencost_max": 1.0,
+      "prom_samples": 21,
+      "distinct_exported_values": 4,
+      "err": -0.1016
+    },
+    "r03_idle": {
+      "kind": "idle",
+      "rate": null,
+      "window_s": 447,
+      "nvml_mean_1s": 0.0,
+      "nvml_max_1s": 0.0,
+      "opencost_avg": 0.0,
+      "opencost_max": 0.0,
+      "prom_samples": 29,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    },
+    "r04_idle": {
+      "kind": "idle",
+      "rate": null,
+      "window_s": 600,
+      "nvml_mean_1s": 0.0,
+      "nvml_max_1s": 0.0,
+      "opencost_avg": 0.0,
+      "opencost_max": 0.0,
+      "prom_samples": 40,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    },
+    "r05_sparse": {
+      "kind": "open",
+      "rate": 0.244,
+      "window_s": 241,
+      "nvml_mean_1s": 0.515,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.625,
+      "opencost_max": 1.0,
+      "prom_samples": 16,
+      "distinct_exported_values": 2,
+      "err": 0.11
+    },
+    "r06_moderate": {
+      "kind": "open",
+      "rate": 2.057,
+      "window_s": 174,
+      "nvml_mean_1s": 0.9961,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.9167,
+      "opencost_max": 1.0,
+      "prom_samples": 12,
+      "distinct_exported_values": 2,
+      "err": -0.0795
+    },
+    "r07_idle": {
+      "kind": "idle",
+      "rate": null,
+      "window_s": 335,
+      "nvml_mean_1s": 0.0197,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.0455,
+      "opencost_max": 1.0,
+      "prom_samples": 22,
+      "distinct_exported_values": 2,
+      "err": 0.0258
+    },
+    "r08_moderate": {
+      "kind": "open",
+      "rate": 2.241,
+      "window_s": 597,
+      "nvml_mean_1s": 0.9999,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.975,
+      "opencost_max": 1.0,
+      "prom_samples": 40,
+      "distinct_exported_values": 2,
+      "err": -0.0249
+    },
+    "r09_heavy": {
+      "kind": "open",
+      "rate": 6.696,
+      "window_s": 270,
+      "nvml_mean_1s": 1.0,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 1.0,
+      "opencost_max": 1.0,
+      "prom_samples": 18,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    },
+    "r10_moderate": {
+      "kind": "open",
+      "rate": 2.046,
+      "window_s": 405,
+      "nvml_mean_1s": 1.0,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 1.0,
+      "opencost_max": 1.0,
+      "prom_samples": 27,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    },
+    "r11_moderate": {
+      "kind": "open",
+      "rate": 1.371,
+      "window_s": 500,
+      "nvml_mean_1s": 0.9844,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 1.0,
+      "opencost_max": 1.0,
+      "prom_samples": 33,
+      "distinct_exported_values": 1,
+      "err": 0.0156
+    },
+    "r12_sparse": {
+      "kind": "open",
+      "rate": 0.231,
+      "window_s": 441,
+      "nvml_mean_1s": 0.4686,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.5033,
+      "opencost_max": 1.0,
+      "prom_samples": 30,
+      "distinct_exported_values": 4,
+      "err": 0.0347
+    },
+    "r13_moderate": {
+      "kind": "open",
+      "rate": 0.697,
+      "window_s": 496,
+      "nvml_mean_1s": 0.8988,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.9091,
+      "opencost_max": 1.0,
+      "prom_samples": 33,
+      "distinct_exported_values": 2,
+      "err": 0.0103
+    },
+    "r14_heavy": {
+      "kind": "open",
+      "rate": 10.791,
+      "window_s": 429,
+      "nvml_mean_1s": 1.0,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 1.0,
+      "opencost_max": 1.0,
+      "prom_samples": 29,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    },
+    "r15_idle": {
+      "kind": "idle",
+      "rate": null,
+      "window_s": 114,
+      "nvml_mean_1s": 0.1228,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.1429,
+      "opencost_max": 1.0,
+      "prom_samples": 7,
+      "distinct_exported_values": 2,
+      "err": 0.0201
+    },
+    "bursty_5on10_long": {
+      "kind": "periodic",
+      "rate": null,
+      "window_s": 1200,
+      "nvml_mean_1s": 0.3575,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 1.0,
+      "opencost_max": 1.0,
+      "prom_samples": 80,
+      "distinct_exported_values": 1,
+      "err": 0.6425
+    },
+    "idle_end": {
+      "kind": "idle",
+      "rate": null,
+      "window_s": 180,
+      "nvml_mean_1s": 0.0,
+      "nvml_max_1s": 0.0,
+      "opencost_avg": 0.0,
+      "opencost_max": 0.0,
+      "prom_samples": 12,
+      "distinct_exported_values": 1,
+      "err": 0.0
+    }
+  },
+  "point_vs_average": {
+    "source": "30 s grid fitted to value changes",
+    "changes": 38,
+    "changes_on_grid_frac": 1.0,
+    "refreshes": 248,
+    "best_lag_point_s": 1,
+    "mae_point": 0.03004032258064516,
+    "best_lag_avg30_s": 0,
+    "mae_avg30": 0.21404240823136816,
+    "bursty_refreshes": 40,
+    "bursty_values_between_0.1_and_0.9": 0.0,
+    "bursty_values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "verdict": "point sample"
+  },
+  "requests_ok": 13187,
+  "requests_failed": 0,
+  "dropped": {
+    "r00_heavy": 781,
+    "r09_heavy": 584,
+    "r10_moderate": 7,
+    "r14_heavy": 2611
+  }
+}

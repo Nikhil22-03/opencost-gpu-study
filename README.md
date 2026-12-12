@@ -49,23 +49,31 @@ default 30 s interval and Prometheus scraping every 15 s, then OpenCost's querie
 - **No data at all:** with its default counters, dcgm-exporter exits when profiling is blocked (known upstream:
   NVIDIA/dcgm-exporter#407). So such a cluster gives OpenCost no GPU data.
 
-From [`pipeline-long/output/v1/FINDINGS.md`](pipeline-long/output/v1/FINDINGS.md): the same stack for 125 minutes.
-It ran 100 min of random traffic (seeded mix of idle, sparse and saturating segments, open-loop Poisson arrivals),
-then 20 min of 5 s on / 10 s off, with 14,875 requests and 0 failed. OpenCost's avg query was evaluated every 60 s
-for each window length:
+From [`pipeline-long/output/v1/FINDINGS.md`](pipeline-long/output/v1/FINDINGS.md) and
+[`v2/FINDINGS.md`](pipeline-long/output/v2/FINDINGS.md): the same stack for 125 minutes, run twice with different
+seeds. Each run had 100 min of random traffic (a seeded mix of idle, sparse and saturating segments, with open-loop
+Poisson arrivals), then 20 min of 5 s on / 10 s off. Together that was 28,062 requests, 0 failed. OpenCost's avg
+query was evaluated every 60 s for each window length:
 
-| Window | Random traffic: 95th pct abs error | Random: bias | Periodic: true mean | Periodic: OpenCost avg |
-|---|---|---|---|---|
-| 2 min | 0.267 | +0.019 | 0.390 | 0.013 |
-| 10 min | 0.071 | +0.019 | 0.387 | 0.005 |
-| 60 min | 0.028 | +0.020 | n/a | n/a |
-| whole part (100 / 20 min) | 0.019 | +0.019 | 0.394 | 0.025 |
+| Window | Random traffic: 95th pct abs error (v1 / v2) | Random: bias (v1 / v2) |
+|---|---|---|
+| 2 min | 0.267 / 0.329 | +0.019 / +0.017 |
+| 10 min | 0.071 / 0.100 | +0.019 / +0.011 |
+| 60 min | 0.028 / 0.019 | +0.020 / +0.007 |
+| whole random part (100 min) | 0.019 / 0.017 | +0.019 / +0.017 |
 
-- **Random traffic:** the error shrinks with window length. Quantization and staleness average out. A bias of about
-  +0.02 remains, from the sparse segments; it is within sampling noise for this run (one seed).
-- **Periodic traffic:** a longer window does not help. 39 of 40 refreshes hit the off part of the cycle, so 20
-  minutes at 39% busy read as 2.5%.
-- **Max:** in random traffic, `max_over_time` was 1.0 in every window of 10 min or more.
+| Periodic part (5 s on / 10 s off, 20 min) | True mean | OpenCost avg | Refreshes reading 0 |
+|---|---|---|---|
+| v1 | 0.39 | 0.005-0.025 | 39 of 40 |
+| v2 | 0.36 | 1.000 | 0 of 40 |
+
+- **Random traffic:** the error shrinks with window length in both runs. Quantization and staleness average out.
+- **Small bias:** a positive bias remains, nearly all from sparse load. Pooled over both runs it is +0.054 in sparse
+  segments, with a standard error of 0.049, so it is not established
+  ([`pipeline-long/dev/sparse_bias.py`](pipeline-long/dev/sparse_bias.py)).
+- **Periodic traffic:** a longer window does not help, and the sign is luck. The same load read 2.5% in one run and
+  100% in the other, depending only on how the 15 s load cycle lined up with the 30 s refresh.
+- **Max:** in random traffic, `max_over_time` was 1.0 in every window of 30 min or more.
 
 A result from the first run, that 30 s point samples miss bursts, was **withdrawn**. NVIDIA documents profiling
 values as interval averages (see [`DCGM-NOTES.md`](DCGM-NOTES.md)).
@@ -84,9 +92,9 @@ DCGM profiling is allowed.
 | `pipeline/pipeline.ipynb` | dcgm-exporter + Prometheus + OpenCost's queries under the same kind of load. |
 | `pipeline/output/v1` | Results of the pipeline run. |
 | `pipeline-long/pipeline_long.ipynb` | The same pipeline for 125 min of random and periodic traffic, with OpenCost's queries over windows of 2 min to 100 min. |
-| `pipeline-long/output/v1` | Results of the long run: per-window errors (`windows.csv`, `window_stats.csv`), per-request timings, logs. |
+| `pipeline-long/output/v1`, `v2` | Results of the two long runs (seeds 4260/7 and 4261/8): per-window errors (`windows.csv`, `window_stats.csv`), per-request timings, logs. |
 | `DCGM-NOTES.md` | What NVIDIA's documentation says, with links. |
-| `study/dev/`, `pipeline/dev/`, `pipeline-long/dev/` | Helpers: dry runs on synthetic data (no GPU), re-analysis, run comparison, a script that runs the series on Kaggle. |
+| `study/dev/`, `pipeline/dev/`, `pipeline-long/dev/` | Helpers: dry runs on synthetic data (no GPU), re-analysis, run comparison, the sparse-load bias check, a script that runs the series on Kaggle. |
 
 **Study phases**, 90 s each, on GPU 0 (GPU 1 stays idle as a control):
 
@@ -110,7 +118,7 @@ Sampled every second:
 2. In `study/kernel-metadata.json`, replace `YOUR_KAGGLE_USERNAME` with your Kaggle username.
 3. Run `kaggle kernels push -p study --accelerator NvidiaTeslaT4`. Use the T4, because the P100 has no DCGM
    profiling fields. The same works for `feasibility/`, `pipeline/` and
-   `pipeline-long/` (about 2 h 15 min).
+   `pipeline-long/` (about 2 h 15 min; set `SCHEDULE_SEED` and `REQUEST_SEED` at the top of the notebook).
 4. When the run finishes, download the results with `kaggle kernels output YOUR_KAGGLE_USERNAME/opencost-gpu-activity-study -p out`.
 
 Other entry points:

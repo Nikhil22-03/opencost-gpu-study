@@ -35,10 +35,13 @@ Setup (same stack as the pipeline run):
 
    - The spread (95th percentile) falls about 10x from 2 min to 60 min. Quantization and staleness average out.
    - A small bias of about +0.02 remains at every length. Nearly all of it comes from the four sparse segments
-     (exported mean 0.374 against a true 0.300 over 50 refreshes) and from busy-to-idle edges.
-   - It is not smoothing inside DCGM: 48 of 50 exported values in sparse segments equal the NVML reading at the
-     same second. With 50 point samples of a load that is busy about 30% of the time, the expected noise is about
-     ±0.065, so +0.07 is within chance. A second seed would tell whether it is systematic.
+     (exported mean 0.366 against a true 0.309 over 51 refreshes, from `dev/sparse_bias.py`) and from busy-to-idle edges.
+   - It is not smoothing inside DCGM: 49 of 51 exported values in sparse segments equal the NVML reading at the
+     same second.
+   - With 51 point samples of a load that is busy about 30% of the time, the standard error is about 0.065, so this
+     is within chance.
+   - **Second seed:** see [v2](../v2/FINDINGS.md). Pooled over both runs, the sparse difference is +0.054
+     (standard error 0.049, z 1.1), so it is not established.
 2. **For periodic traffic, a longer window does not help.**
 
    | window | windows | true mean | OpenCost avg | bias | max query = 1.0 |
@@ -50,6 +53,8 @@ Setup (same stack as the pipeline run):
 
    - 39 of the 40 refreshes in the 20 minutes read 0. The 15 s cycle divides the 30 s refresh period, so every
      refresh lands on the same part of the cycle. That holds for any window length.
+   - In [v2](../v2/FINDINGS.md), the same load had all 40 refreshes land in the busy part: OpenCost 1.0 against a
+     true 0.36.
    - The GPU was busy about 39% of the time, and OpenCost would report 0.5-2.5%. If the refreshes had landed in
      the busy part, it would report about 100%.
    - Even the max query missed it: in 10-minute windows it was 1.0 in only 1 of 11, although the GPU hit 100% every
