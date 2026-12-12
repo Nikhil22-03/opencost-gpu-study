@@ -1,8 +1,10 @@
 # How LLM inference and training load shows up in GPU activity metrics
 
 An empirical study for [opencost/opencost#4260](https://github.com/opencost/opencost/issues/4260) (GPU busy and idle
-behaviour detection). OpenCost reports GPU usage from `DCGM_FI_PROF_GR_ENGINE_ACTIVE`, using
-`avg_over_time` and `max_over_time` over a window. These notebooks put controlled light and heavy vLLM inference and
+behaviour detection), plus a storage tradeoff study for
+[#4262](https://github.com/opencost/opencost/issues/4262) (high-frequency sampling) built on the same traces.
+OpenCost reports GPU usage from `DCGM_FI_PROF_GR_ENGINE_ACTIVE`, using `avg_over_time` and `max_over_time` over a
+window. These notebooks put controlled light and heavy vLLM inference and
 training load on a GPU. They record what the activity metrics show next to the work actually done, then run
 OpenCost's own queries over the result.
 
@@ -81,6 +83,26 @@ values as interval averages (see [`DCGM-NOTES.md`](DCGM-NOTES.md)).
 **Not yet measured:** GR_ENGINE_ACTIVE, SM activity, occupancy, tensor and DRAM activity. These need a GPU where
 DCGM profiling is allowed.
 
+## Storage tradeoff for 10-minute snapshots (opencost/opencost#4262)
+
+[`sampling-4262/RESULTS.md`](sampling-4262/RESULTS.md) reuses the 1 Hz traces above (5.3 h in total). It cuts them
+into 10-minute buckets like OpenCost's collector, stores each bucket in 14 ways, and scores each way against the full
+1 Hz series. Every value is counted at 2 bytes, so today's avg+max is 4 B here (16 B as OpenCost's float64s).
+
+| Stored per 10-minute bucket | Bytes | What it gets right or wrong |
+|---|---|---|
+| avg+max of 30 s scrapes (today) | 4 | avg off by up to 0.11 (p95) on random traffic, 0.64 on periodic load |
+| avg+max of 1 s samples | 4 | avg exact; says nothing about burst count or length |
+| 7 run statistics (avg, max, idle s, run count, longest, leading/trailing run) | 14 | idle time and bursts kept; merges exactly into 1 h and 1 d |
+| 60 s downsampled series | 20 | misses a median 95% of bursts |
+| 16-bin histogram / DDSketch (power) | 34 / about 24 | 1 h p95 within 2 W after merging; stored p95s were up to 4-6 W off |
+| every 1 Hz sample, delta+deflate | about 100 (util), about 870 (power) | exact, at 6-54x today's 16 B |
+
+- **Utilization quantiles:** at 1 Hz, utilization is almost binary, so a bucket's p95 was exactly 0 or 1 in 99.6% of
+  buckets. Quantiles add little for it.
+- **Limits:** the same as above (NVML utilization, one GPU type, one workload family). The cost of collecting every
+  second was not measured.
+
 ## What is here
 
 | Path | What it is |
@@ -93,6 +115,7 @@ DCGM profiling is allowed.
 | `pipeline/output/v1` | Results of the pipeline run. |
 | `pipeline-long/pipeline_long.ipynb` | The same pipeline for 125 min of random and periodic traffic, with OpenCost's queries over windows of 2 min to 100 min. |
 | `pipeline-long/output/v1`, `v2` | Results of the two long runs (seeds 4260/7 and 4261/8): per-window errors (`windows.csv`, `window_stats.csv`), per-request timings, logs. |
+| `sampling-4262/tradeoff.py`, `RESULTS.md`, `output/` | The storage tradeoff study for #4262: one script, no GPU, about 10 s. |
 | `DCGM-NOTES.md` | What NVIDIA's documentation says, with links. |
 | `study/dev/`, `pipeline/dev/`, `pipeline-long/dev/` | Helpers: dry runs on synthetic data (no GPU), re-analysis, run comparison, the sparse-load bias check, a script that runs the series on Kaggle. |
 
@@ -124,6 +147,7 @@ Sampled every second:
 Other entry points:
 - **Repeat series:** `KAGGLE_KERNEL=you/opencost-gpu-activity-study study/dev/run_series.sh v2:Qwen/Qwen2.5-1.5B-Instruct`
 - **Compare runs:** `python study/dev/compare_runs.py study/output v1 v2 v3 v4-3b`
+- **Storage tradeoff study (#4262), no GPU:** `python sampling-4262/tradeoff.py sampling-4262/output pipeline-long/output/v1 pipeline-long/output/v2 --study study/output/v1 study/output/v2 study/output/v3 study/output/v4-3b`
 - **Dry run on synthetic data, no GPU:** `python study/dev/dryrun_analysis.py study/gpu_activity_study.ipynb out_dry`
 
 The notebooks were only run on Kaggle. They install DCGM with apt, so they should also work on another Ubuntu machine
