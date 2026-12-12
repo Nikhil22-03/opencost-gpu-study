@@ -1,0 +1,179 @@
+{
+  "env": {
+    "gpus": "0, Tesla T4, 580.178.04\n1, Tesla T4, 580.178.04",
+    "uid": 0,
+    "cap_eff": "0xa80425fb",
+    "cap_sys_admin": false,
+    "dcgm_repo": "ubuntu2404",
+    "dcgm_pkg": "datacenter-gpu-manager-4-core 1:4.8.0-2\ndatacenter-gpu-manager-4-dcgmproftesterkernels 1:4.8.0-2\ndatacenter-gpu-manager-4-module-config 1:4.8.0-2\ndatacenter-gpu-manager-4-module-diag 1:4.8.0-2\ndatacenter-gpu-manager-4-module-health 1:4.8.0-2\ndatacenter-gpu-manager-4-module-introspect 1:4.8.0-2\ndatacenter-gpu-manager-4-module-nvswitch 1:4.8.0-2\ndatacenter-gpu-manager-4-module-policy 1:4.8.0-2\ndatacenter-gpu-manager-4-module-sysmon 1:4.8.0-2\ndatacenter-gpu-manager-4-proprietary 1:4.8.0-2\ndatacenter-gpu-manager-4-python3 1:4.8.0-2",
+    "exporter_source": "apt:datacenter-gpu-manager-exporter",
+    "exporter_version": "DCGM Exporter version 4.10.0",
+    "prometheus": "v3.17.0",
+    "defaults_test": {
+      "exporter_alive_after_25s": false,
+      "exit_code": 1,
+      "metric_names": [],
+      "log_tail": "ratio xid_errors fb_capacity_bytes fb_free_bytes fb_used_bytes fb_reserved_bytes nvlink_throughput_bytes_per_second vgpu_instance_license_status uncorrectable_remapped_rows correctable_remapped_rows row_remap_failure gr_engine_active tensor_active dram_active pcie_tx_bytes_per_second pcie_rx_bytes_per_second driver_version]\" device_option_mode=f device_options=\"{Flex:true MajorRange:[] MinorRange:[]}\" error=\"error watching fields: Host engine is running as non-root\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\"\ntime=2026-12-11T11:34:22.855Z level=ERROR msg=\"DCGM collector for entity type 'GPU' cannot be initialized; err: watch fields for logical group \\\"default\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\"\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\"Attempting to shutdown NVML library\"\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\"Attempting to terminate DCGM Fields module.\"\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\"Attempting to terminate DCGM.\"\ntime=2026-12-11T11:34:23.412Z level=ERROR msg=\"populate collector registry: build DCGM collector for entity type GPU: watch fields for logical group \\\"default\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\"\n"
+    },
+    "exporter_mode": "embedded",
+    "util_metric": "DCGM_FI_DEV_GPU_UTIL_RATIO",
+    "exposition_has_timestamps": false,
+    "vllm": "0.35.0"
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "phases": [
+    [
+      "idle_server",
+      120,
+      null
+    ],
+    [
+      "c1_decode",
+      120,
+      {
+        "concurrency": 1,
+        "prompt_tokens": 64,
+        "max_tokens": 256
+      }
+    ],
+    [
+      "c64_decode",
+      120,
+      {
+        "concurrency": 64,
+        "prompt_tokens": 64,
+        "max_tokens": 256
+      }
+    ],
+    [
+      "bursty_5on10",
+      120,
+      {
+        "concurrency": 16,
+        "prompt_tokens": 64,
+        "max_tokens": 64,
+        "on_s": 5,
+        "off_s": 10
+      }
+    ],
+    [
+      "bursty_20on40",
+      180,
+      {
+        "concurrency": 16,
+        "prompt_tokens": 64,
+        "max_tokens": 64,
+        "on_s": 20,
+        "off_s": 40
+      }
+    ],
+    [
+      "c16_prefill",
+      120,
+      {
+        "concurrency": 16,
+        "prompt_tokens": 1536,
+        "max_tokens": 8
+      }
+    ],
+    [
+      "idle_after",
+      120,
+      null
+    ]
+  ],
+  "prom_scrape": "15s",
+  "opencost_queries": {
+    "idle_server": {
+      "window_s": 120,
+      "nvml_mean_1s": 0.0,
+      "nvml_max_1s": 0.0,
+      "opencost_avg": 0.0,
+      "opencost_max": 0.0,
+      "prom_samples": 8,
+      "distinct_exported_values": 1
+    },
+    "c1_decode": {
+      "window_s": 124,
+      "nvml_mean_1s": 0.9867,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.875,
+      "opencost_max": 1.0,
+      "prom_samples": 8,
+      "distinct_exported_values": 2
+    },
+    "c64_decode": {
+      "window_s": 126,
+      "nvml_mean_1s": 0.9921,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.75,
+      "opencost_max": 1.0,
+      "prom_samples": 8,
+      "distinct_exported_values": 2
+    },
+    "bursty_5on10": {
+      "window_s": 120,
+      "nvml_mean_1s": 0.3968,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.125,
+      "opencost_max": 1.0,
+      "prom_samples": 8,
+      "distinct_exported_values": 2
+    },
+    "bursty_20on40": {
+      "window_s": 180,
+      "nvml_mean_1s": 0.3389,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.5,
+      "opencost_max": 1.0,
+      "prom_samples": 12,
+      "distinct_exported_values": 2
+    },
+    "c16_prefill": {
+      "window_s": 124,
+      "nvml_mean_1s": 1.0,
+      "nvml_max_1s": 1.0,
+      "opencost_avg": 0.7778,
+      "opencost_max": 1.0,
+      "prom_samples": 9,
+      "distinct_exported_values": 2
+    },
+    "idle_after": {
+      "window_s": 120,
+      "nvml_mean_1s": 0.0,
+      "nvml_max_1s": 0.0,
+      "opencost_avg": 0.125,
+      "opencost_max": 1.0,
+      "prom_samples": 8,
+      "distinct_exported_values": 2
+    }
+  },
+  "point_vs_average": {
+    "source": "30 s grid fitted to value changes",
+    "changes": 12,
+    "changes_on_grid_frac": 1.0,
+    "refreshes": 30,
+    "best_lag_point_s": 0,
+    "mae_point": 0.0,
+    "best_lag_avg30_s": 0,
+    "mae_avg30": 0.25193524904214554,
+    "bursty_refreshes": 11,
+    "bursty_values_between_0.1_and_0.9": 0.0,
+    "bursty_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "verdict": "point sample"
+  },
+  "requests_ok": 2140,
+  "requests_failed": 0
+}

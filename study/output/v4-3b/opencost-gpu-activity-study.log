@@ -1,0 +1,60 @@
+[{"stream_name":"stderr","time":6.726183104,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.726224458,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.662869794,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.662896263,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.66290123,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.6629049479999995,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.232966281,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.232995767,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.233000448,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.233004118,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.555787533,"data":"0, Tesla T4, 580.178.04, 15360 MiB\n"}
+,{"stream_name":"stdout","time":9.55582058,"data":"1, Tesla T4, 580.178.04, 15360 MiB\n"}
+,{"stream_name":"stdout","time":267.878621287,"data":"{'gpus': '0, Tesla T4, 580.178.04, 15360 MiB\\n1, Tesla T4, 580.178.04, 15360 MiB', 'vllm_install_s': 247, 'vllm': '0.35.0 2.14.0+cu130 13.0'}\n"}
+,{"stream_name":"stdout","time":318.356501012,"data":"#Entity         1001         \n"}
+,{"stream_name":"stdout","time":318.356532069,"data":"ID                           \n"}
+,{"stream_name":"stdout","time":318.356537589,"data":"Error setting watches. Result: -29: Unable to watch one or more of the requested fields because doing so requires the host engine to be running as root.\n"}
+,{"stream_name":"stdout","time":318.356542464,"data":"DCGM profiling fields readable: False\n"}
+,{"stream_name":"stdout","time":501.892621834,"data":"server ready ['/usr/local/bin/vllm', 'serve', 'Qwen/Qwen2.5-3B-Instruct', '--dtype', 'float16', '--gpu-memory-utilization', '0.85', '--max-model-len', '4096', '--port', '8000']\n"}
+,{"stream_name":"stderr","time":511.024909823,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":511.024934677,"data":"\n"}
+,{"stream_name":"stderr","time":511.024940018,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":511.991872951,"data":"09:53:03 idle_server {}\n"}
+,{"stream_name":"stdout","time":607.094860845,"data":"09:54:38 c1_decode {'concurrency': 1, 'prompt_tokens': 64, 'max_tokens': 256}\n"}
+,{"stream_name":"stdout","time":711.378500334,"data":"09:56:23 c4_decode {'concurrency': 4, 'prompt_tokens': 64, 'max_tokens': 256}\n"}
+,{"stream_name":"stdout","time":812.770671736,"data":"09:58:04 c16_decode {'concurrency': 16, 'prompt_tokens': 64, 'max_tokens': 256}\n"}
+,{"stream_name":"stdout","time":915.142048961,"data":"09:59:47 c64_decode {'concurrency': 64, 'prompt_tokens': 64, 'max_tokens': 256}\n"}
+,{"stream_name":"stdout","time":1021.933176623,"data":"10:01:33 c16_prefill {'concurrency': 16, 'prompt_tokens': 1536, 'max_tokens': 8}\n"}
+,{"stream_name":"stdout","time":1122.809284684,"data":"10:03:14 bursty_c16 {'concurrency': 16, 'prompt_tokens': 64, 'max_tokens': 128, 'on_s': 5, 'off_s': 10}\n"}
+,{"stream_name":"stdout","time":1217.833619683,"data":"10:04:49 idle_after {}\n"}
+,{"stream_name":"stdout","time":1323.901018084,"data":"10:06:35 train_bs4 {'batch': 4, 'seq': 512}\n"}
+,{"stream_name":"stderr","time":1330.034052918,"data":"[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.\n"}
+,{"stream_name":"stderr","time":1330.034092273,"data":"\n"}
+,{"stream_name":"stderr","time":1330.034110548,"data":"[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.\n"}
+,{"stream_name":"stderr","time":1330.661771808,"data":"/tmp/ipykernel_23/779216703.py:18: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":1330.661800418,"data":"Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n"}
+,{"stream_name":"stderr","time":1330.661806345,"data":"  TRAIN_STEPS.append({\"phase\": name, \"start\": t0, \"end\": time.time(), \"tokens\": p[\"batch\"] * p[\"seq\"], \"loss\": float(loss)})\n"}
+,{"stream_name":"stderr","time":1330.661817268,"data":"\n"}
+,{"stream_name":"stderr","time":1330.6618213,"data":"/tmp/ipykernel_23/779216703.py:18: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":1330.661838778,"data":"Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n"}
+,{"stream_name":"stderr","time":1330.661844109,"data":"  TRAIN_STEPS.append({\"phase\": name, \"start\": t0, \"end\": time.time(), \"tokens\": p[\"batch\"] * p[\"seq\"], \"loss\": float(loss)})\n"}
+,{"stream_name":"stdout","time":1424.760410787,"data":"10:08:16 train_bs16 {'batch': 16, 'seq': 512}\n"}
+,{"stream_name":"stdout","time":1522.553862826,"data":"{'nvml': 2408, 'dcgm': 0, 'vllm': 811} requests 851 train steps 469\n"}
+,{"stream_name":"stdout","time":1522.679546749,"data":"activity source: nvml.util_gpu\n"}
+,{"stream_name":"stdout","time":1524.520222431,"data":"{\n"}
+,{"stream_name":"stdout","time":1524.52026663,"data":"  \"activity_source\": \"nvml.util_gpu\",\n"}
+,{"stream_name":"stdout","time":1524.520276266,"data":"  \"requests_ok\": 851,\n"}
+,{"stream_name":"stdout","time":1524.520291019,"data":"  \"requests_failed\": 0\n"}
+,{"stream_name":"stdout","time":1524.520294278,"data":"}\n"}
+,{"stream_name":"stderr","time":1529.630520993,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1529.630549187,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1529.781736181,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1529.781761337,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1530.753346098,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1530.855892368,"data":"[NbConvertApp] Writing 352851 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1533.613088744,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1534.33898589,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1534.33902608,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1534.339403733,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1534.3396662,"data":"[NbConvertApp] Writing 460170 bytes to __results__.html\n"}
+]

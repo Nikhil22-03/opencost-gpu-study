@@ -1,0 +1,112 @@
+# How LLM inference and training load shows up in GPU activity metrics
+
+An empirical study for [opencost/opencost#4260](https://github.com/opencost/opencost/issues/4260) (GPU busy and idle
+behaviour detection). OpenCost reports GPU usage from `DCGM_FI_PROF_GR_ENGINE_ACTIVE`, using
+`avg_over_time` and `max_over_time` over a window. These notebooks put controlled light and heavy vLLM inference and
+training load on a GPU. They record what the activity metrics show next to the work actually done, then run
+OpenCost's own queries over the result.
+
+**Limitation:** every run here is on Kaggle (2x Tesla T4). Kaggle does not grant `CAP_SYS_ADMIN`, so DCGM's
+profiling fields, including GR_ENGINE_ACTIVE, fail with error -29. The activity signal is therefore NVML
+utilization (what `nvidia-smi` shows) and `DCGM_FI_DEV_GPU_UTIL_RATIO`, **not** GR_ENGINE_ACTIVE. The notebooks read
+the DCGM profiling fields automatically on a machine that allows them.
+
+## Results so far
+
+The full tables are in the findings files below.
+
+From [`study/output/FINDINGS-ALL.md`](study/output/FINDINGS-ALL.md): 4 runs, 4,925 requests, 0 failed.
+
+| Run | Utilization, 1 to 64 concurrent | Generated tok/s, 1 concurrent | Generated tok/s, 64 concurrent |
+|---|---|---|---|
+| v1 (Qwen2.5-1.5B) | 0.98-1.00 | 64 | 1,681 |
+| v2 (1.5B) | 0.98-1.00 | 63 | 1,640 |
+| v3 (1.5B) | 0.99-1.00 | 51 | 1,574 |
+| v4 (Qwen2.5-3B) | 0.99-1.00 | 23 | 963 |
+
+- **Concurrency:** utilization stays flat while throughput grows 26-42x.
+- **Prefill-heavy load:** reads 0.99-1.00 at 8-13 generated tok/s, while processing 1,666-2,636 prompt tok/s.
+- **Power cap:** every busy second carried NVML clock-event reason 0x4 (software power cap, 61-68 W of 70 W).
+- **Hidden slowdown:** at 1 concurrent request, v3 made 20% fewer tok/s than v1 at the same utilization, with a
+  lower SM clock.
+- **Training, batch 4 to batch 16:** about 7 points more utilization and 19-24% more throughput.
+
+From [`pipeline/output/v1/FINDINGS.md`](pipeline/output/v1/FINDINGS.md). This run used dcgm-exporter 4.10.0 at its
+default 30 s interval and Prometheus scraping every 15 s, then OpenCost's queries on `DCGM_FI_DEV_GPU_UTIL_RATIO`:
+
+| Phase (2-3 min) | True mean (NVML, 1 s) | OpenCost avg | OpenCost max |
+|---|---|---|---|
+| 64 concurrent decode | 0.99 | 0.75 | 1.0 |
+| Prefill-heavy | 1.00 | 0.78 | 1.0 |
+| Bursty, 5 s on / 10 s off | 0.40 | 0.125 | 1.0 |
+| Idle right after load | 0.00 | 0.125 | 1.0 |
+
+- **Point samples:** every exported value was exactly 0 or 1, so this device field is a point sample taken every
+  30 s.
+- **Aliasing:** in the bursty phase, the 15 s load cycle divides the 30 s refresh, so every sample hits the same part
+  of the cycle.
+- **Short windows:** these windows are short, and over the hours or days OpenCost usually queries, quantization and
+  staleness matter less for steady load. That has not been tested yet.
+- **No data at all:** with its default counters, dcgm-exporter exits when profiling is blocked (known upstream:
+  NVIDIA/dcgm-exporter#407). So such a cluster gives OpenCost no GPU data.
+
+A result from the first run, that 30 s point samples miss bursts, was **withdrawn**. NVIDIA documents profiling
+values as interval averages (see [`DCGM-NOTES.md`](DCGM-NOTES.md)).
+
+**Not yet measured:** GR_ENGINE_ACTIVE, SM activity, occupancy, tensor and DRAM activity. These need a GPU where
+DCGM profiling is allowed.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `feasibility/feasibility.ipynb` | 10-minute check: can this machine read DCGM profiling fields, and does vLLM run? |
+| `study/gpu_activity_study.ipynb` | The main study (phases listed below). |
+| `study/output/v1`, `v2`, `v3`, `v4-3b` | Raw per-second samples (CSV), per-request timings, summaries, plots and logs of each run. |
+| `study/output/v1/reanalysis` | Run v1 re-analysed with the corrected analysis cells (now in the notebook). |
+| `pipeline/pipeline.ipynb` | dcgm-exporter + Prometheus + OpenCost's queries under the same kind of load. |
+| `pipeline/output/v1` | Results of the pipeline run. |
+| `DCGM-NOTES.md` | What NVIDIA's documentation says, with links. |
+| `study/dev/`, `pipeline/dev/` | Helpers: dry runs on synthetic data (no GPU), re-analysis, run comparison, a script that runs the series on Kaggle. |
+
+**Study phases**, 90 s each, on GPU 0 (GPU 1 stays idle as a control):
+
+| Phase | Load |
+|---|---|
+| Idle | model loaded, no requests |
+| Decode | 1, 4, 16 and 64 concurrent requests, 64-token prompts and 256 output tokens |
+| Prefill | 16 concurrent requests, about 1,550-token prompts and 8 output tokens |
+| Bursty | 5 s on, 10 s off |
+| Idle again | model loaded, no requests |
+| Training | GPT-2 at sequence length 512, batch 4 and batch 16 |
+
+Sampled every second:
+- NVML utilization, SM clock, power and clock-event reasons
+- DCGM fields 1001-1005 and 203, when readable
+- vLLM's `/metrics`: running and waiting requests, KV cache use, prompt and generated token counters
+
+## Reproduce
+
+1. Install the Kaggle CLI and sign in: `pip install kaggle`, then `kaggle auth login`.
+2. In `study/kernel-metadata.json`, replace `YOUR_KAGGLE_USERNAME` with your Kaggle username.
+3. Run `kaggle kernels push -p study --accelerator NvidiaTeslaT4`. Use the T4, because the P100 has no DCGM
+   profiling fields. The same works for `feasibility/` and `pipeline/`.
+4. When the run finishes, download the results with `kaggle kernels output YOUR_KAGGLE_USERNAME/opencost-gpu-activity-study -p out`.
+
+Other entry points:
+- **Repeat series:** `KAGGLE_KERNEL=you/opencost-gpu-activity-study study/dev/run_series.sh v2:Qwen/Qwen2.5-1.5B-Instruct`
+- **Compare runs:** `python study/dev/compare_runs.py study/output v1 v2 v3 v4-3b`
+- **Dry run on synthetic data, no GPU:** `python study/dev/dryrun_analysis.py study/gpu_activity_study.ipynb out_dry`
+
+The notebooks were only run on Kaggle. They install DCGM with apt, so they should also work on another Ubuntu machine
+with an NVIDIA GPU, but that is untested. Where DCGM profiling is allowed (bare metal with admin rights, or a container
+with `SYS_ADMIN`), they use GR_ENGINE_ACTIVE and the other profiling fields instead of NVML.
+
+## AI assistance
+
+I used AI tools (Claude Code) to help write the notebooks, analysis scripts and these notes. I ran every experiment
+and checked the results; the numbers come from the data in this repository.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).

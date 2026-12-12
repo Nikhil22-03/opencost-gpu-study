@@ -1,0 +1,44 @@
+time=2026-12-11T11:34:48.379Z level=INFO source=main.go:1840 msg="updated GOGC" old=100 new=75
+time=2026-12-11T11:34:48.380Z level=INFO source=main.go:863 msg="Updating GOMAXPROCS=4: determined from CPU quota" component=automaxprocs
+time=2026-12-11T11:34:48.380Z level=INFO source=memlimit.go:177 msg="GOMEMLIMIT is updated" component=automemlimit package=github.com/KimMachineGun/automemlimit/memlimit GOMEMLIMIT=28991029248 previous=9223372036854775807
+time=2026-12-11T11:34:48.380Z level=INFO source=main.go:972 msg="Starting Prometheus Server" mode=server version="(version=3.17.0, branch=HEAD, revision=09044a3c117f4690a75518ae0ef591a9c7181939)"
+time=2026-12-11T11:34:48.380Z level=INFO source=main.go:977 msg="operational information" build_context="(go=go1.27.4, platform=linux/amd64, user=root@3af7b7cf674a, date=20261211-08:25:24, tags=netgo,builtinassets)" host_details="(Linux 6.18.55+ #1 SMP Wed Nov  4 17:28:35 UTC 2026 x86_64 4f8764e46b28 (none))" fd_limits="(soft=1048576, hard=1048576)" vm_limits="(soft=unlimited, hard=unlimited)"
+time=2026-12-11T11:34:48.496Z level=INFO source=web.go:741 msg="Start listening for connections" component=web address=:9090
+time=2026-12-11T11:34:48.501Z level=INFO source=main.go:1568 msg="Starting TSDB ..."
+time=2026-12-11T11:34:48.503Z level=INFO source=tls_config.go:487 msg="Listening on" component=web address=[::]:9090
+time=2026-12-11T11:34:48.503Z level=INFO source=tls_config.go:489 msg="TLS is disabled." component=web http2=false address=[::]:9090
+time=2026-12-11T11:34:48.504Z level=INFO source=head.go:887 msg="Replaying on-disk memory mappable chunks if any" component=tsdb
+time=2026-12-11T11:34:48.504Z level=INFO source=head.go:972 msg="On-disk memory mappable chunks replay completed" component=tsdb duration=9.135µs
+time=2026-12-11T11:34:48.504Z level=INFO source=head.go:980 msg="Replaying WAL, this may take a while" component=tsdb
+time=2026-12-11T11:34:48.505Z level=INFO source=head.go:1075 msg="WAL segment loaded" component=tsdb segment=0 maxSegment=0 duration=709.957µs
+time=2026-12-11T11:34:48.505Z level=INFO source=head.go:1112 msg="WAL replay completed" component=tsdb checkpoint_replay_duration=58.976µs wal_replay_duration=763.886µs wbl_replay_duration=346ns chunk_snapshot_load_duration=0s mmap_chunk_replay_duration=9.135µs total_replay_duration=873.217µs
+time=2026-12-11T11:34:48.511Z level=INFO source=main.go:1589 msg="filesystem information" fs_type=OVERLAYFS_SUPER_MAGIC
+time=2026-12-11T11:34:48.511Z level=INFO source=main.go:1592 msg="TSDB started"
+time=2026-12-11T11:34:48.511Z level=INFO source=main.go:1791 msg="Loading configuration file" filename=/tmp/prom.yml
+time=2026-12-11T11:34:48.511Z level=INFO source=main.go:1195 msg="TSDB retention updated" duration=15d size=0B percentage=0
+time=2026-12-11T11:34:48.511Z level=INFO source=main.go:1833 msg="Completed loading of configuration file" db_storage=72.663µs remote_storage=2.85µs web_handler=344ns query_engine=1.288µs scrape=253.738µs scrape_sd=31.188µs notify=3.577µs notify_sd=795ns rules=2.286µs tracing=10.278µs filename=/tmp/prom.yml totalDuration=670.464µs
+time=2026-12-11T11:34:48.511Z level=INFO source=main.go:1553 msg="Server is ready to receive web requests."
+time=2026-12-11T11:34:48.511Z level=INFO source=manager.go:251 msg="Starting rule manager..." component="rule manager"
+time=2026-12-11T11:59:06.188Z level=WARN source=main.go:1348 msg="Received an OS signal, exiting gracefully..." signal=terminated
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1373 msg="Stopping scrape discovery manager..."
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1387 msg="Stopping notify discovery manager..."
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1402 msg="Stopping rule manager manager..."
+time=2026-12-11T11:59:06.189Z level=INFO source=manager.go:265 msg="Stopping rule manager..." component="rule manager"
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1418 msg="Scrape manager stopped"
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1369 msg="Scrape discovery manager stopped"
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1383 msg="Notify discovery manager stopped"
+time=2026-12-11T11:59:06.189Z level=INFO source=manager.go:281 msg="Rule manager stopped" component="rule manager"
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1426 msg="Stopping scrape manager..."
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1398 msg="Rule manager stopped"
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1441 msg="Stopping tracing manager..."
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1527 msg="Stopping reloaders..."
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1616 msg="Stopping storage..."
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1437 msg="Tracing manager stopped"
+time=2026-12-11T11:59:06.189Z level=INFO source=main.go:1519 msg="Reloaders stopped"
+time=2026-12-11T11:59:06.198Z level=INFO source=main.go:1695 msg="Stopping web handler..."
+time=2026-12-11T11:59:06.198Z level=INFO source=main.go:1612 msg="TSDB stopped"
+time=2026-12-11T11:59:06.198Z level=INFO source=main.go:1718 msg="Stopping notifier manager..."
+time=2026-12-11T11:59:06.198Z level=INFO source=manager.go:326 msg="Stopping notification manager..." component=notifier
+time=2026-12-11T11:59:06.199Z level=INFO source=main.go:1714 msg="Notifier manager stopped"
+time=2026-12-11T11:59:06.199Z level=INFO source=main.go:1691 msg="Web handler stopped"
+time=2026-12-11T11:59:06.199Z level=INFO source=main.go:1729 msg="See you next time!"

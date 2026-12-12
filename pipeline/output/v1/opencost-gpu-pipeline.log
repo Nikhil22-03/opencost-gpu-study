@@ -1,0 +1,132 @@
+[{"stream_name":"stderr","time":6.34721375,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.347279573,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.160082148,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.160106995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.160110572,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.160124177,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.731736228,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.73176862,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.731772554,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.731775033,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.360564808,"data":"{'gpus': '0, Tesla T4, 580.178.04\\n1, Tesla T4, 580.178.04', 'uid': 0, 'cap_eff': '0xa80425fb', 'cap_sys_admin': False}\n"}
+,{"stream_name":"stdout","time":28.842310684,"data":"ubuntu2404 datacenter-gpu-manager-4-core datacenter-gpu-manager-4-proprietary 0 /sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\n"}
+,{"stream_name":"stdout","time":30.438761112,"data":"exporter packages in apt: ['datacenter-gpu-manager-exporter'] | dcgm: datacenter-gpu-manager-4-core 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.43879693,"data":"datacenter-gpu-manager-4-dcgmproftesterkernels 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438801431999998,"data":"datacenter-gpu-manager-4-module-config 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438804042,"data":"datacenter-gpu-manager-4-module-diag 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438806569,"data":"datacenter-gpu-manager-4-module-health 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.43880916,"data":"datacenter-gpu-manager-4-module-introspect 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438811648,"data":"datacenter-gpu-manager-4-module-nvswitch 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438814012,"data":"datacenter-gpu-manager-4-module-policy 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438816429,"data":"datacenter-gpu-manager-4-module-sysmon 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438819772,"data":"datacenter-gpu-manager-4-proprietary 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":30.438836868,"data":"datacenter-gpu-manager-4-python3 1:4.8.0-2\n"}
+,{"stream_name":"stdout","time":35.969594833,"data":"/usr/bin/dcgm-exporter DCGM Exporter version 4.10.0 /etc/dcgm-exporter\n"}
+,{"stream_name":"stdout","time":38.939089805,"data":"prometheus v3.17.0\n"}
+,{"stream_name":"stdout","time":63.962197686,"data":"{\n"}
+,{"stream_name":"stdout","time":63.962230399,"data":" \"exporter_alive_after_25s\": false,\n"}
+,{"stream_name":"stdout","time":63.962237695,"data":" \"exit_code\": 1,\n"}
+,{"stream_name":"stdout","time":63.962242987,"data":" \"metric_names\": [],\n"}
+,{"stream_name":"stdout","time":63.962279415,"data":" \"log_tail\": \"ratio xid_errors fb_capacity_bytes fb_free_bytes fb_used_bytes fb_reserved_bytes nvlink_throughput_bytes_per_second vgpu_instance_license_status uncorrectable_remapped_rows correctable_remapped_rows row_remap_failure gr_engine_active tensor_active dram_active pcie_tx_bytes_per_second pcie_rx_bytes_per_second driver_version]\\\" device_option_mode=f device_options=\\\"{Flex:true MajorRange:[] MinorRange:[]}\\\" error=\\\"error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\ntime=2026-12-11T11:34:22.855Z level=ERROR msg=\\\"DCGM collector for entity type 'GPU' cannot be initialized; err: watch fields for logical group \\\\\\\"default\\\\\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\\\"Attempting to shutdown NVML library\\\"\\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\\\"Attempting to terminate DCGM Fields module.\\\"\\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\\\"Attempting to terminate DCGM.\\\"\\ntime=2026-12-11T11:34:23.412Z level=ERROR msg=\\\"populate collector registry: build DCGM collector for entity type GPU: watch fields for logical group \\\\\\\"default\\\\\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\n\"\n"}
+,{"stream_name":"stdout","time":63.962309058,"data":"}\n"}
+,{"stream_name":"stdout","time":65.203835234,"data":"embedded DCGM_FI_DEV_GPU_UTIL_RATIO timestamps: False\n"}
+,{"stream_name":"stdout","time":65.203863659,"data":"DCGM_FI_DEV_GPU_UTIL_RATIO{gpu=\"1\",UUID=\"GPU-39db8add-13cf-65f6-17b6-3462cc3de3c7\",pci_bus_id=\"00000000:00:05.0\",device=\"nvidia1\",modelName=\"Tesla T4\",hostname=\"4f8764e46b28\",DCGM_FI_SYSTEM_DRIVER_VERSION=\"580.178.04\"} 0\n"}
+,{"stream_name":"stdout","time":65.203870968,"data":"DCGM_FI_DEV_GPU_UTIL_RATIO{gpu=\"0\",UUID=\"GPU-d0608fdb-fab8-c537-b1ac-c775fb014210\",pci_bus_id=\"00000000:00:04.0\",device=\"nvidia0\",modelName=\"Tesla T4\",hostname=\"4f8764e46b28\",DCGM_FI_SYSTEM_DRIVER_VERSION=\"580.178.04\"} 0\n"}
+,{"stream_name":"stdout","time":70.007624123,"data":"[]\n"}
+,{"stream_name":"stderr","time":492.58640836,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":492.586454965,"data":"\n"}
+,{"stream_name":"stderr","time":492.586495145,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":493.181791489,"data":"server ready\n"}
+,{"stream_name":"stdout","time":493.38217564,"data":"11:41:56 idle_server\n"}
+,{"stream_name":"stdout","time":623.408363576,"data":"11:44:06 c1_decode\n"}
+,{"stream_name":"stdout","time":757.494360048,"data":"11:46:20 c64_decode\n"}
+,{"stream_name":"stdout","time":893.693645389,"data":"11:48:36 bursty_5on10\n"}
+,{"stream_name":"stdout","time":1023.736250409,"data":"11:50:46 bursty_20on40\n"}
+,{"stream_name":"stdout","time":1213.786767317,"data":"11:53:56 c16_prefill\n"}
+,{"stream_name":"stdout","time":1347.504941459,"data":"11:56:10 idle_after\n"}
+,{"stream_name":"stdout","time":1522.477547519,"data":"{\n"}
+,{"stream_name":"stdout","time":1522.477587836,"data":" \"source\": \"30 s grid fitted to value changes\",\n"}
+,{"stream_name":"stdout","time":1522.477595753,"data":" \"changes\": 12,\n"}
+,{"stream_name":"stdout","time":1522.477612449,"data":" \"changes_on_grid_frac\": 1.0,\n"}
+,{"stream_name":"stdout","time":1522.477617865,"data":" \"refreshes\": 30,\n"}
+,{"stream_name":"stdout","time":1522.477622888,"data":" \"best_lag_point_s\": 0,\n"}
+,{"stream_name":"stdout","time":1522.477639745,"data":" \"mae_point\": 0.0,\n"}
+,{"stream_name":"stdout","time":1522.477644247,"data":" \"best_lag_avg30_s\": 0,\n"}
+,{"stream_name":"stdout","time":1522.47764883,"data":" \"mae_avg30\": 0.25193524904214554,\n"}
+,{"stream_name":"stdout","time":1522.477653387,"data":" \"bursty_refreshes\": 11,\n"}
+,{"stream_name":"stdout","time":1522.477657955,"data":" \"bursty_values_between_0.1_and_0.9\": 0.0,\n"}
+,{"stream_name":"stdout","time":1522.477662699,"data":" \"bursty_values\": [\n"}
+,{"stream_name":"stdout","time":1522.47766727,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477671663,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477676009,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477680395,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477684683,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477688972,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477693171,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477697401,"data":"  0.0,\n"}
+,{"stream_name":"stdout","time":1522.477701741,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":1522.477706062,"data":"  1.0,\n"}
+,{"stream_name":"stdout","time":1522.477710292,"data":"  1.0\n"}
+,{"stream_name":"stdout","time":1522.477714745,"data":" ],\n"}
+,{"stream_name":"stdout","time":1522.477719082,"data":" \"verdict\": \"point sample\"\n"}
+,{"stream_name":"stdout","time":1522.477723746,"data":"}\n"}
+,{"stream_name":"stdout","time":1523.0656017,"data":"{\n"}
+,{"stream_name":"stdout","time":1523.065639105,"data":" \"env\": {\n"}
+,{"stream_name":"stdout","time":1523.065644005,"data":"  \"gpus\": \"0, Tesla T4, 580.178.04\\n1, Tesla T4, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":1523.065647847,"data":"  \"uid\": 0,\n"}
+,{"stream_name":"stdout","time":1523.065651294,"data":"  \"cap_eff\": \"0xa80425fb\",\n"}
+,{"stream_name":"stdout","time":1523.065654744,"data":"  \"cap_sys_admin\": false,\n"}
+,{"stream_name":"stdout","time":1523.065658094,"data":"  \"dcgm_repo\": \"ubuntu2404\",\n"}
+,{"stream_name":"stdout","time":1523.065663807,"data":"  \"dcgm_pkg\": \"datacenter-gpu-manager-4-core 1:4.8.0-2\\ndatacenter-gpu-manager-4-dcgmproftesterkernels 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-config 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-diag 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-health 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-introspect 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-nvswitch 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-policy 1:4.8.0-2\\ndatacenter-gpu-manager-4-module-sysmon 1:4.8.0-2\\ndatacenter-gpu-manager-4-proprietary 1:4.8.0-2\\ndatacenter-gpu-manager-4-python3 1:4.8.0-2\",\n"}
+,{"stream_name":"stdout","time":1523.06567453,"data":"  \"exporter_source\": \"apt:datacenter-gpu-manager-exporter\",\n"}
+,{"stream_name":"stdout","time":1523.065677029,"data":"  \"exporter_version\": \"DCGM Exporter version 4.10.0\",\n"}
+,{"stream_name":"stdout","time":1523.065679544,"data":"  \"prometheus\": \"v3.17.0\",\n"}
+,{"stream_name":"stdout","time":1523.06568192,"data":"  \"defaults_test\": {\n"}
+,{"stream_name":"stdout","time":1523.065684295,"data":"   \"exporter_alive_after_25s\": false,\n"}
+,{"stream_name":"stdout","time":1523.065686583,"data":"   \"exit_code\": 1,\n"}
+,{"stream_name":"stdout","time":1523.065688795,"data":"   \"metric_names\": [],\n"}
+,{"stream_name":"stdout","time":1523.065694333,"data":"   \"log_tail\": \"ratio xid_errors fb_capacity_bytes fb_free_bytes fb_used_bytes fb_reserved_bytes nvlink_throughput_bytes_per_second vgpu_instance_license_status uncorrectable_remapped_rows correctable_remapped_rows row_remap_failure gr_engine_active tensor_active dram_active pcie_tx_bytes_per_second pcie_rx_bytes_per_second driver_version]\\\" device_option_mode=f device_options=\\\"{Flex:true MajorRange:[] MinorRange:[]}\\\" error=\\\"error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\ntime=2026-12-11T11:34:22.855Z level=ERROR msg=\\\"DCGM collector for entity type 'GPU' cannot be initialized; err: watch fields for logical group \\\\\\\"default\\\\\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\\\"Attempting to shutdown NVML library\\\"\\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\\\"Attempting to terminate DCGM Fields module.\\\"\\ntime=2026-12-11T11:34:22.855Z level=INFO msg=\\\"Attempting to terminate DCGM.\\\"\\ntime=2026-12-11T11:34:23.412Z level=ERROR msg=\\\"populate collector registry: build DCGM collector for entity type GPU: watch fields for logical group \\\\\\\"default\\\\\\\" chunk 1/1 (group_handle=6, field_group_handle=8): error watching fields: Host engine is running as non-root\\\\\\\\nrollback failed DCGM watch: error unwatching fields: Field is not being watched\\\"\\n\"\n"}
+,{"stream_name":"stdout","time":1523.065738023,"data":"  },\n"}
+,{"stream_name":"stdout","time":1523.0657427,"data":"  \"exporter_mode\": \"embedded\",\n"}
+,{"stream_name":"stdout","time":1523.065746567,"data":"  \"util_metric\": \"DCGM_FI_DEV_GPU_UTIL_RATIO\",\n"}
+,{"stream_name":"stdout","time":1523.065750315,"data":"  \"exposition_has_timestamps\": false,\n"}
+,{"stream_name":"stdout","time":1523.065753816,"data":"  \"vllm\": \"0.35.0\"\n"}
+,{"stream_name":"stdout","time":1523.065757679,"data":" },\n"}
+,{"stream_name":"stdout","time":1523.065761148,"data":" \"model\": \"Qwen/Qwen2.5-1.5B-Instruct\",\n"}
+,{"stream_name":"stdout","time":1523.065764648,"data":" \"phases\": [\n"}
+,{"stream_name":"stdout","time":1523.065768027,"data":"  [\n"}
+,{"stream_name":"stdout","time":1523.065772026,"data":"   \"idle_server\",\n"}
+,{"stream_name":"stdout","time":1523.06577582,"data":"   120,\n"}
+,{"stream_name":"stdout","time":1523.065779113,"data":"   null\n"}
+,{"stream_name":"stdout","time":1523.065782328,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1523.065785462,"data":"  [\n"}
+,{"stream_name":"stdout","time":1523.065788612,"data":"   \"c1_decode\",\n"}
+,{"stream_name":"stdout","time":1523.06579181,"data":"   120,\n"}
+,{"stream_name":"stdout","time":1523.065794968,"data":"   {\n"}
+,{"stream_name":"stdout","time":1523.06579801,"data":"    \"concurrency\": 1,\n"}
+,{"stream_name":"stdout","time":1523.065801824,"data":"    \"prompt_tokens\": 64,\n"}
+,{"stream_name":"stdout","time":1523.065805569,"data":"    \"max_tokens\": 256\n"}
+,{"stream_name":"stdout","time":1523.065809557,"data":"   }\n"}
+,{"stream_name":"stdout","time":1523.065813407,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1523.065816887,"data":"  [\n"}
+,{"stream_name":"stdout","time":1523.065820333,"data":"   \"c64_decode\",\n"}
+,{"stream_name":"stdout","time":1523.065823787,"data":"   120,\n"}
+,{"stream_name":"stdout","time":1523.065827028,"data":"   {\n"}
+,{"stream_name":"stdout","time":1523.065830526,"data":"    \"concurrency\": 64,\n"}
+,{"stream_name":"stdout","time":1523.06583434,"data":"    \"prompt_tokens\": 64,\n"}
+,{"stream_name":"stdout","time":1523.065838237,"data":"    \"max_tokens\": 256\n"}
+,{"stream_name":"stdout","time":1523.065845797,"data":"   }\n"}
+,{"stream_name":"stdout","time":1523.065849071,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1523.065852181,"data":"  [\n"}
+,{"stream_name":"stdout","time":1523.065855233,"data":"   \"burs\n"}
+,{"stream_name":"stderr","time":1527.927653406,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1527.927686096,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1528.062110221,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1528.062134396,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1529.005942515,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1529.095562513,"data":"[NbConvertApp] Writing 126103 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1531.883182072,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1532.574325522,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1532.57435657,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1532.574677091,"data":"[NbConvertApp] Writing 394757 bytes to __results__.html\n"}
+]

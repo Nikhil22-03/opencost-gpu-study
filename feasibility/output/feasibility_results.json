@@ -1,0 +1,30 @@
+{
+  "gpu": "Tesla T4, 580.178.04, 7.5, 15360 MiB\nTesla T4, 580.178.04, 7.5, 15360 MiB",
+  "is_root": true,
+  "restrict_profiling_param": "param not readable",
+  "os_cuda_torch": "VERSION_ID=\"24.04\"\nID=ubuntu\nBuild cuda_13.0.r13.0/compiler.36424714_0\n2.11.0+cu130 13.0",
+  "dcgm_installed": true,
+  "dcgm_discovery": "------------------+\n+-----------+----------------------------------------------------------------------+\n0 ConnectX found.\n+----------+----------------------------------------------------------------------+\n| ConnectX | Device Information                                                   |\n+----------+----------------------------------------------------------------------+\n+----------+----------------------------------------------------------------------+\n0 CPUs found.\n+--------+----------------------------------------------------------------------+\n| CPU ID | Device Information                                                   |\n+--------+----------------------------------------------------------------------+\n+--------+----------------------------------------------------------------------+",
+  "dcgm_dmon_rc": 227,
+  "dcgm_dmon": "#Entity         203               1001         1002         1003         1004         1005         \nID                                                                                                 \nError setting watches. Result: -29: Unable to watch one or more of the requested fields because doing so requires the host engine to be running as root.",
+  "dcgm_profiling_ok": false,
+  "nvml_idle": {
+    "gpu_util": 0,
+    "mem_util": 0,
+    "sm_clock": 585,
+    "power_w": 28.147
+  },
+  "nvml_busy": {
+    "gpu_util": 99,
+    "mem_util": 45,
+    "sm_clock": 630,
+    "power_w": 67.844
+  },
+  "vllm_install_rc": 0,
+  "vllm_install_s": 256,
+  "vllm_version": "0.35.0 2.14.0+cu130",
+  "vllm_run_rc": 0,
+  "vllm_run": [
+    "OK 4096 tokens in 1.2s = 3542 tok/s"
+  ]
+}
