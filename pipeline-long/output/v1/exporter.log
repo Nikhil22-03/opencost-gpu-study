@@ -1,0 +1,23 @@
+time=2026-12-12T04:29:16.469Z level=INFO msg="Starting dcgm-exporter" Version=4.10.0
+time=2026-12-12T04:29:16.469Z level=INFO msg="Using metric file '/kaggle/working/counters-no-prof.csv'"
+time=2026-12-12T04:29:16.470Z level=INFO msg="Attempting to initialize DCGM."
+time=2026-12-12T04:29:16.524Z level=INFO msg="Initialized DCGM Fields module."
+time=2026-12-12T04:29:16.524Z level=INFO msg="DCGM successfully initialized!"
+time=2026-12-12T04:29:16.524Z level=INFO msg="Attempting to initialize NVML library."
+time=2026-12-12T04:29:16.524Z level=INFO msg="NVML provider successfully initialized"
+time=2026-12-12T04:29:16.524Z level=INFO msg="Initializing system entities of type 'GPU'"
+time=2026-12-12T04:29:16.934Z level=INFO msg="Successfully queried DCGM profiling metric groups" reload_id=0 gpu_count=2 field_count=12 gpu_model="Tesla T4"
+time=2026-12-12T04:29:16.934Z level=INFO msg="Building registry for current GPU topology"
+time=2026-12-12T04:29:16.986Z level=INFO msg="Registry built successfully" collector_count=1
+time=2026-12-12T04:29:16.986Z level=INFO msg="HTTP server started - ready to serve metrics"
+time=2026-12-12T04:29:16.986Z level=INFO msg="Starting webserver"
+time=2026-12-12T04:29:16.986Z level=INFO msg="Watching for changes in file" file=/kaggle/working/counters-no-prof.csv debounce=200ms
+time=2026-12-12T04:29:16.992Z level=INFO msg="Listening on" address=[::]:9400
+time=2026-12-12T04:29:16.992Z level=INFO msg="TLS is disabled." http2=false address=[::]:9400
+time=2026-12-12T06:42:25.737Z level=INFO msg="Received signal" signal=terminated
+time=2026-12-12T06:42:25.738Z level=INFO msg="Shutdown requested" reason="context canceled"
+time=2026-12-12T06:42:25.738Z level=INFO msg="Shutting down gracefully..."
+time=2026-12-12T06:42:25.743Z level=INFO msg="Shutdown complete"
+time=2026-12-12T06:42:25.744Z level=INFO msg="Attempting to shutdown NVML library"
+time=2026-12-12T06:42:25.744Z level=INFO msg="Attempting to terminate DCGM Fields module."
+time=2026-12-12T06:42:25.744Z level=INFO msg="Attempting to terminate DCGM."
